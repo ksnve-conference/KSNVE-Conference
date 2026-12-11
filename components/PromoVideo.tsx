@@ -17,13 +17,15 @@ function useVideoUrl() {
   return href;
 }
 
+/** The post-conference OVERVIEW video (same link on every device). */
+const OVERVIEW_URL = 'https://youtu.be/4jFCupMucZk';
+
 /** One-line shortcut under 전체 프로그램 바로가기 on the home screen. */
 export function PromoVideoShortcut() {
-  const href = useVideoUrl();
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="program-shortcut promo-shortcut">
+    <a href={OVERVIEW_URL} target="_blank" rel="noopener noreferrer" className="program-shortcut promo-shortcut">
       <Icon name="video" size={20} />
-      <span>학술대회 미리보기</span>
+      <span>학술대회 오버뷰</span>
       <Icon name="external" size={16} />
     </a>
   );
