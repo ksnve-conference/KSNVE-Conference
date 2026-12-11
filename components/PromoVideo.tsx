@@ -29,6 +29,19 @@ export function PromoVideoShortcut() {
   );
 }
 
+/** 현장 스케치 video published after the conference, linked under the 미리보기 shortcut. */
+const SKETCH_URL = 'https://youtu.be/FL5mI-iZITo';
+
+export function SketchVideoShortcut() {
+  return (
+    <a href={SKETCH_URL} target="_blank" rel="noopener noreferrer" className="program-shortcut promo-shortcut">
+      <Icon name="video" size={20} />
+      <span>학술대회 현장 스케치</span>
+      <Icon name="external" size={16} />
+    </a>
+  );
+}
+
 /**
  * The embed loads straight away so the user's tap lands on YouTube's own play
  * button (a click-to-load cover needed a second tap where autoplay is blocked).
