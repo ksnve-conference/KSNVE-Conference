@@ -4,6 +4,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { announcements as bundled, type Announcement } from '@/lib/conference';
 
 import { parseCsv } from '@/lib/announcement-csv';
+import appNoticesData from '@/data/app-notices.json';
+
+/** Notices kept in the app itself (e.g. with an image hosted here), always shown alongside the sheet's. */
+const appNotices = appNoticesData as Announcement[];
+const withAppNotices = (list: Announcement[]) => sortByDateDesc([...list.filter((a) => !appNotices.some((n) => n.id === a.id)), ...appNotices]);
 export { parseCsv } from '@/lib/announcement-csv';
 
 const READ_KEY = 'ksnveReadAnnouncements';
@@ -95,7 +100,7 @@ function readRead(): string[] {
 }
 
 export function useAnnouncements() {
-  const [items, setItems] = useState<Announcement[]>(() => sortByDateDesc(bundled));
+  const [items, setItems] = useState<Announcement[]>(() => withAppNotices(bundled));
   const [source, setSource] = useState<AnnouncementSource>('bundled');
   const [read, setRead] = useState<string[]>([]);
   const [readReady, setReadReady] = useState(false);
@@ -111,7 +116,7 @@ export function useAnnouncements() {
       if (cached) {
         const parsed: unknown = JSON.parse(cached);
         if (parsed && typeof parsed === 'object' && 'url' in parsed && parsed.url === SHEET_URL && 'items' in parsed && Array.isArray(parsed.items) && parsed.items.every((item) => item && ['id', 'title', 'body', 'date', 'category'].every((key) => typeof item[key] === 'string'))) {
-          setItems(sortByDateDesc(parsed.items));
+          setItems(withAppNotices(parsed.items));
           setSource('cache');
         }
       }
@@ -146,7 +151,7 @@ export function useAnnouncements() {
           } catch { /* quota */ }
           if (carried.length) setRead([...stored, ...carried]);
         }
-        setItems(next.map(({ legacyId: _legacy, ...a }) => a));
+        setItems(withAppNotices(next.map(({ legacyId: _legacy, ...a }) => a)));
         setSource('sheet');
         setError(false);
         try { localStorage.setItem(CACHE_KEY, JSON.stringify({ url: SHEET_URL, items: next.map(({ legacyId: _legacy, ...a }) => a) })); } catch { /* quota */ }
