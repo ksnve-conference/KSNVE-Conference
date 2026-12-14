@@ -241,7 +241,7 @@ export default function ProgramPage() {
         {isAfter && (
           <section className="conference-status-card next-conference">
             <span>NEXT</span>
-            <h2>2027 춘계 학술대회</h2>
+            <h2>2027 춘계 소음진동 학술대회</h2>
             <p className="next-conference-when"><Icon name="calendar" size={15} /> 2027. 4. 21.(수) ~ 24.(토) | 제주 휘닉스</p>
             <p className="next-conference-lead">새로운 연구와 반가운 만남이 기다리고 있습니다.</p>
             <p className="next-conference-cta">제주에서 만나요!</p>
