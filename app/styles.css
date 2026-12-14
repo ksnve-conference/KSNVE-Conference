@@ -856,3 +856,9 @@ button.install-prompt-icon:active{ background:var(--tint-ink); color:#fff; }
 .parking-warn{ display:flex; gap:8px; align-items:flex-start; margin:12px 0 0; padding:12px 14px; border-radius:var(--r-md); background:#fdeceb; color:#a1281f; font-size:var(--type-meta); font-weight:600; line-height:1.6; word-break:keep-all; }
 .parking-warn svg{ flex:none; margin-top:3px; }
 .parking-qr{ max-width:200px; }
+
+/* ---------- 다음 학술대회 안내 (shown after the conference) ---------- */
+.conference-status-card.next-conference{ margin-top:10px; background:linear-gradient(135deg,#e9f4fb,#fff 70%); }
+.next-conference .next-conference-when{ display:flex; align-items:center; gap:6px; margin-top:6px; color:var(--text-2); font-size:var(--type-meta); }
+.next-conference .next-conference-when svg{ flex:none; color:var(--brand); }
+.next-conference .next-conference-cta{ margin-top:12px; color:var(--brand); font-size:var(--type-card); font-weight:700; }
