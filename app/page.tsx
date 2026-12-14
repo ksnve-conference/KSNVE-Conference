@@ -242,8 +242,7 @@ export default function ProgramPage() {
           <section className="conference-status-card next-conference">
             <span>NEXT</span>
             <h2>2027 춘계 학술대회</h2>
-            <p className="next-conference-when"><Icon name="calendar" size={15} /> 2027. 4. 21.(수) ~ 24.(토)</p>
-            <p className="next-conference-when"><Icon name="pin" size={15} /> 제주 휘닉스</p>
+            <p className="next-conference-when"><Icon name="calendar" size={15} /> 2027. 4. 21.(수) ~ 24.(토) | 제주 휘닉스</p>
             <p className="next-conference-cta">제주에서 만나요!</p>
           </section>
         )}
